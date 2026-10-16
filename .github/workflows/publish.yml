@@ -79,7 +79,8 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           registry-url: 'https://registry.npmjs.org'
           # cache intentionally disabled: this workflow publishes to npm.
-          # elastic/observability-robots#3261
+        # package. elastic/observability-robots#3261
+        # cache: 'yarn'
 
       - name: Install dependencies
         run: yarn install --frozen-lockfile
