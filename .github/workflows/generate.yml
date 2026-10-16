@@ -35,6 +35,7 @@ jobs:
         node-version: ${{ env.NODE_VERSION }}
         # cache intentionally disabled: generates code that flows into the published
         # package. elastic/observability-robots#3261
+        # cache: 'yarn'
 
     - name: Install dependencies
       run: yarn install --frozen-lockfile
