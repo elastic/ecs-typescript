@@ -550,7 +550,7 @@ export interface EcsThreat {
          */
         public_key_size?: number;
         /**
-         * Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 and formatted without colons and uppercase characters.
+         * Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 as uppercase characters, without colons.
          */
         serial_number?: string;
         /**
@@ -876,7 +876,7 @@ export interface EcsThreat {
        */
       public_key_size?: number;
       /**
-       * Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 and formatted without colons and uppercase characters.
+       * Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 as uppercase characters, without colons.
        */
       serial_number?: string;
       /**

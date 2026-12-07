@@ -669,6 +669,13 @@ export interface EcsService {
      * In the case of Elasticsearch the `service.name` could contain the cluster name. For Beats the `service.name` is by default a copy of the `service.type` field if no name is specified.
      */
     name?: string;
+    /**
+     * A namespace for `service.name`.
+     * Namespace distinguishes a group of related services, for example the team, product line, or business unit that owns them. Unlike `service.name`, which identifies one service, `service.namespace` identifies the group it belongs to. This lets services be filtered, dashboarded, or access-controlled by owning group rather than by individual name, and disambiguates `service.name` values that are reused across different groups.
+     * `service.namespace` is different from `service.type`. Take the Elasticsearch cluster behind a streaming application called Elastiflix: `service.namespace` is `elastiflix`, `service.name` is `elastiflix-es`, and `service.type` is `elasticsearch`. The API and web frontend that make up the rest of Elastiflix share that same `service.namespace`, but carry their own `service.name` and `service.type` values. Namespace says which application or team a service belongs to, type says what the service is built on, and one `service.type` such as `elasticsearch` can appear under many different namespaces.
+     * `service.namespace` is also independent of `service.environment`. The Elastiflix Elasticsearch cluster above could have `service.environment` set to `development`, and the same `service.namespace` and `service.name` would apply just as well if that cluster were running in `production`.
+     */
+    namespace?: string;
     node?: {
       /**
        * Name of a service node.
@@ -1027,6 +1034,13 @@ export interface EcsService {
      * In the case of Elasticsearch the `service.name` could contain the cluster name. For Beats the `service.name` is by default a copy of the `service.type` field if no name is specified.
      */
     name?: string;
+    /**
+     * A namespace for `service.name`.
+     * Namespace distinguishes a group of related services, for example the team, product line, or business unit that owns them. Unlike `service.name`, which identifies one service, `service.namespace` identifies the group it belongs to. This lets services be filtered, dashboarded, or access-controlled by owning group rather than by individual name, and disambiguates `service.name` values that are reused across different groups.
+     * `service.namespace` is different from `service.type`. Take the Elasticsearch cluster behind a streaming application called Elastiflix: `service.namespace` is `elastiflix`, `service.name` is `elastiflix-es`, and `service.type` is `elasticsearch`. The API and web frontend that make up the rest of Elastiflix share that same `service.namespace`, but carry their own `service.name` and `service.type` values. Namespace says which application or team a service belongs to, type says what the service is built on, and one `service.type` such as `elasticsearch` can appear under many different namespaces.
+     * `service.namespace` is also independent of `service.environment`. The Elastiflix Elasticsearch cluster above could have `service.environment` set to `development`, and the same `service.namespace` and `service.name` would apply just as well if that cluster were running in `production`.
+     */
+    namespace?: string;
     node?: {
       /**
        * Name of a service node.
