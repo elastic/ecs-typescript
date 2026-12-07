@@ -37,6 +37,13 @@ export interface EcsGenAi {
     name?: string;
   };
 
+  conversation?: {
+    /**
+     * The unique identifier for a conversation (session, thread), used to store and correlate messages within this conversation.
+     */
+    id?: string;
+  };
+
   input?: {
     /**
      * The chat history provided to the model as an input.
@@ -169,6 +176,21 @@ export interface EcsGenAi {
      * Name of the tool utilized by the agent.
      */
     name?: string;
+    source?: {
+      /**
+       * The address of the source the tool came from, when the source is addressable, such as the URL of an MCP server.
+       */
+      address?: string;
+      /**
+       * The name of the source the tool came from, such as an MCP server name, a gateway target or a registry id. Identifies where a tool was offered from, as opposed to `gen_ai.tool.name`, which identifies the tool itself. Not set for `inline` tools, which have no external source.
+       */
+      name?: string;
+      /**
+       * The type of the source the tool came from. This describes where the tool was offered from, not how it executes (see `gen_ai.tool.type`). `mcp_server`: an MCP server. `gateway_target`: a target behind a tool gateway. `registry`: an entry in a tool registry. `inline`: the tool definition was sent in the request itself (for example a function tool declared in the request's tool list), so no external source offered it. `gen_ai.tool.source.type` and `gen_ai.tool.type` vary independently: for example, `fetch_order_details` is a `function` tool (`gen_ai.tool.type`) offered by a `gateway_target` (`gen_ai.tool.source.type`), and `Slack` is an `extension` tool offered by an `mcp_server`.
+       */
+      type?: string;
+    };
+
     /**
      * Type of the tool utilized by the agent
      */
@@ -176,6 +198,20 @@ export interface EcsGenAi {
   };
 
   usage?: {
+    cache_read?: {
+      /**
+       * The number of input tokens served from a provider-managed cache. This value SHOULD be included in `gen_ai.usage.input_tokens`.
+       */
+      input_tokens?: number;
+    };
+
+    cache_write?: {
+      /**
+       * The number of input tokens written to a provider-managed cache. This value SHOULD be included in `gen_ai.usage.input_tokens`.
+       */
+      input_tokens?: number;
+    };
+
     /**
      * The number of tokens used in the GenAI input (prompt).
      */

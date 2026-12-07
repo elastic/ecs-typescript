@@ -3393,7 +3393,7 @@ export const EcsFlat = {
     level: 'core',
     name: 'id',
     normalize: [],
-    otel: [{ relation: 'match', stability: 'development' }],
+    otel: [{ relation: 'match', stability: 'stable' }],
     short: 'Unique container id.',
     type: 'keyword',
   },
@@ -3412,7 +3412,7 @@ export const EcsFlat = {
       {
         attribute: 'container.image.repo_digests',
         relation: 'equivalent',
-        stability: 'development',
+        stability: 'stable',
       },
     ],
     short: 'An array of digests of the image the container was built on.',
@@ -3426,7 +3426,7 @@ export const EcsFlat = {
     level: 'extended',
     name: 'image.name',
     normalize: [],
-    otel: [{ relation: 'match', stability: 'development' }],
+    otel: [{ relation: 'match', stability: 'stable' }],
     short: 'Name of the image the container was built on.',
     type: 'keyword',
   },
@@ -3442,7 +3442,7 @@ export const EcsFlat = {
       {
         attribute: 'container.image.tags',
         relation: 'equivalent',
-        stability: 'development',
+        stability: 'stable',
       },
     ],
     short: 'Container image tags.',
@@ -3479,7 +3479,7 @@ export const EcsFlat = {
       {
         metric: 'container.memory.usage',
         relation: 'metric',
-        stability: 'development',
+        stability: 'release_candidate',
       },
     ],
     scaling_factor: 1000,
@@ -7368,7 +7368,7 @@ export const EcsFlat = {
   'event.original': {
     dashed_name: 'event-original',
     description:
-      'Raw text message of entire event. Used to demonstrate log integrity or where the full log message (before splitting it up in multiple parts) may be required, e.g. for reindex.\nThis field is not indexed and doc_values are disabled. It cannot be searched, but it can be retrieved from `_source`. If users wish to override this and index this field, please see `Field data types` in the `Elasticsearch Reference`.',
+      'Raw text message of entire event. Used to demonstrate log integrity or where the full log message (before splitting it up in multiple parts) might be required, for example for reindex.\nThis field is not indexed and doc_values are disabled. It cannot be searched, but it can be retrieved from `_source`. If users wish to override this and index this field, please see `Field data types` in the `Elasticsearch Reference`.',
     doc_values: false,
     example:
       'Sep 19 08:26:10 host CEF:0&#124;Security&#124; threatmanager&#124;1.0&#124;100&#124; worm successfully stopped&#124;10&#124;src=10.0.0.1 dst=2.1.2.2spt=1232',
@@ -7377,6 +7377,13 @@ export const EcsFlat = {
     level: 'core',
     name: 'original',
     normalize: [],
+    otel: [
+      {
+        attribute: 'log.record.original',
+        relation: 'equivalent',
+        stability: 'development',
+      },
+    ],
     short: 'Raw text message of entire event.',
     type: 'keyword',
   },
@@ -9512,7 +9519,7 @@ export const EcsFlat = {
   'file.x509.serial_number': {
     dashed_name: 'file-x509-serial-number',
     description:
-      'Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 and formatted without colons and uppercase characters.',
+      'Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 as uppercase characters, without colons.',
     example: '55FBB9C7DEBF09809D12CCAA',
     flat_name: 'file.x509.serial_number',
     ignore_above: 1024,
@@ -9686,6 +9693,21 @@ export const EcsFlat = {
     otel: [{ relation: 'match', stability: 'development' }],
     short:
       'Human-readable name of the GenAI agent provided by the application.',
+    type: 'keyword',
+  },
+  'gen_ai.conversation.id': {
+    beta: 'This field is beta and subject to change.',
+    dashed_name: 'gen-ai-conversation-id',
+    description:
+      'The unique identifier for a conversation (session, thread), used to store and correlate messages within this conversation.',
+    example: 'conv_5j66UpCpwteGg4YSxUnt7lPY',
+    flat_name: 'gen_ai.conversation.id',
+    ignore_above: 1024,
+    level: 'extended',
+    name: 'conversation.id',
+    normalize: [],
+    otel: [{ relation: 'match', stability: 'development' }],
+    short: 'The unique identifier for a conversation.',
     type: 'keyword',
   },
   'gen_ai.input.messages': {
@@ -9981,7 +10003,6 @@ export const EcsFlat = {
     level: 'extended',
     name: 'token.type',
     normalize: [],
-    otel: [{ relation: 'match', stability: 'development' }],
     short: 'The type of token being counted.',
     type: 'keyword',
   },
@@ -10059,6 +10080,52 @@ export const EcsFlat = {
     short: 'Name of the tool utilized by the agent.',
     type: 'keyword',
   },
+  'gen_ai.tool.source.address': {
+    beta: 'This field is beta and subject to change.',
+    dashed_name: 'gen-ai-tool-source-address',
+    description:
+      'The address of the source the tool came from, when the source is addressable, such as the URL of an MCP server.',
+    example: 'https://api.githubcopilot.com/mcp/; https://mcp.snag.ac/mcp',
+    flat_name: 'gen_ai.tool.source.address',
+    ignore_above: 1024,
+    level: 'extended',
+    name: 'tool.source.address',
+    normalize: [],
+    short:
+      'The address of the source the tool came from, when the source is addressable, such as the URL of an MCP server.',
+    type: 'keyword',
+  },
+  'gen_ai.tool.source.name': {
+    beta: 'This field is beta and subject to change.',
+    dashed_name: 'gen-ai-tool-source-name',
+    description:
+      'The name of the source the tool came from, such as an MCP server name, a gateway target or a registry id. Identifies where a tool was offered from, as opposed to `gen_ai.tool.name`, which identifies the tool itself. Not set for `inline` tools, which have no external source.',
+    example: 'github; LambdaUsingSDK; ac.snag/snag',
+    flat_name: 'gen_ai.tool.source.name',
+    ignore_above: 1024,
+    level: 'extended',
+    name: 'tool.source.name',
+    normalize: [],
+    short:
+      'The name of the source the tool came from, such as an MCP server name.',
+    type: 'keyword',
+  },
+  'gen_ai.tool.source.type': {
+    beta: 'This field is beta and subject to change.',
+    dashed_name: 'gen-ai-tool-source-type',
+    description:
+      "The type of the source the tool came from. This describes where the tool was offered from, not how it executes (see `gen_ai.tool.type`). `mcp_server`: an MCP server. `gateway_target`: a target behind a tool gateway. `registry`: an entry in a tool registry. `inline`: the tool definition was sent in the request itself (for example a function tool declared in the request's tool list), so no external source offered it. `gen_ai.tool.source.type` and `gen_ai.tool.type` vary independently: for example, `fetch_order_details` is a `function` tool (`gen_ai.tool.type`) offered by a `gateway_target` (`gen_ai.tool.source.type`), and `Slack` is an `extension` tool offered by an `mcp_server`.",
+    example: 'mcp_server',
+    expected_values: ['mcp_server', 'gateway_target', 'registry', 'inline'],
+    flat_name: 'gen_ai.tool.source.type',
+    ignore_above: 1024,
+    level: 'extended',
+    name: 'tool.source.type',
+    normalize: [],
+    short:
+      'The type of the source the tool came from, such as an MCP server or a gateway target.',
+    type: 'keyword',
+  },
   'gen_ai.tool.type': {
     beta: 'This field is beta and subject to change.',
     dashed_name: 'gen-ai-tool-type',
@@ -10072,6 +10139,34 @@ export const EcsFlat = {
     otel: [{ relation: 'match', stability: 'development' }],
     short: 'Type of the tool utilized by the agent',
     type: 'keyword',
+  },
+  'gen_ai.usage.cache_read.input_tokens': {
+    beta: 'This field is beta and subject to change.',
+    dashed_name: 'gen-ai-usage-cache-read-input-tokens',
+    description:
+      'The number of input tokens served from a provider-managed cache. This value SHOULD be included in `gen_ai.usage.input_tokens`.',
+    example: 1024,
+    flat_name: 'gen_ai.usage.cache_read.input_tokens',
+    level: 'extended',
+    name: 'usage.cache_read.input_tokens',
+    normalize: [],
+    otel: [{ relation: 'match', stability: 'development' }],
+    short: 'The number of input tokens served from a provider-managed cache.',
+    type: 'long',
+  },
+  'gen_ai.usage.cache_write.input_tokens': {
+    beta: 'This field is beta and subject to change.',
+    dashed_name: 'gen-ai-usage-cache-write-input-tokens',
+    description:
+      'The number of input tokens written to a provider-managed cache. This value SHOULD be included in `gen_ai.usage.input_tokens`.',
+    example: 2048,
+    flat_name: 'gen_ai.usage.cache_write.input_tokens',
+    level: 'extended',
+    name: 'usage.cache_write.input_tokens',
+    normalize: [],
+    otel: [{ relation: 'match', stability: 'development' }],
+    short: 'The number of input tokens written to a provider-managed cache.',
+    type: 'long',
   },
   'gen_ai.usage.input_tokens': {
     beta: 'This field is beta and subject to change.',
@@ -13113,11 +13208,7 @@ export const EcsFlat = {
     normalize: [],
     object_type: 'keyword',
     otel: [
-      {
-        attribute: 'k8s.pod.label',
-        relation: 'related',
-        stability: 'development',
-      },
+      { attribute: 'k8s.pod.label', relation: 'related', stability: 'stable' },
       {
         attribute: 'container.label',
         relation: 'related',
@@ -15298,7 +15389,7 @@ export const EcsFlat = {
       {
         attribute: 'process.command_args',
         relation: 'equivalent',
-        stability: 'development',
+        stability: 'release_candidate',
       },
     ],
     short: 'Array of process arguments.',
@@ -15313,7 +15404,7 @@ export const EcsFlat = {
     level: 'extended',
     name: 'args_count',
     normalize: [],
-    otel: [{ relation: 'match', stability: 'development' }],
+    otel: [{ relation: 'match', stability: 'release_candidate' }],
     short: 'Length of the process.args array.',
     type: 'long',
   },
@@ -15484,7 +15575,7 @@ export const EcsFlat = {
     ],
     name: 'command_line',
     normalize: [],
-    otel: [{ relation: 'match', stability: 'development' }],
+    otel: [{ relation: 'match', stability: 'release_candidate' }],
     short: 'Full command line that started the process.',
     type: 'wildcard',
   },
@@ -15962,6 +16053,13 @@ export const EcsFlat = {
     level: 'extended',
     name: 'end',
     normalize: [],
+    otel: [
+      {
+        attribute: 'process.exit.time',
+        relation: 'equivalent',
+        stability: 'release_candidate',
+      },
+    ],
     short: 'The time the process ended.',
     type: 'date',
   },
@@ -16607,7 +16705,7 @@ export const EcsFlat = {
       {
         attribute: 'process.executable.path',
         relation: 'equivalent',
-        stability: 'development',
+        stability: 'release_candidate',
       },
     ],
     short: 'Absolute path to the process executable.',
@@ -16622,6 +16720,13 @@ export const EcsFlat = {
     level: 'extended',
     name: 'exit_code',
     normalize: [],
+    otel: [
+      {
+        attribute: 'process.exit.code',
+        relation: 'equivalent',
+        stability: 'release_candidate',
+      },
+    ],
     short: 'The exit code of the process.',
     type: 'long',
   },
@@ -16797,7 +16902,7 @@ export const EcsFlat = {
     name: 'pid',
     normalize: [],
     original_fieldset: 'process',
-    otel: [{ relation: 'match', stability: 'development' }],
+    otel: [{ relation: 'match', stability: 'release_candidate' }],
     short: 'Process id.',
     type: 'long',
   },
@@ -17178,7 +17283,7 @@ export const EcsFlat = {
     level: 'extended',
     name: 'interactive',
     normalize: [],
-    otel: [{ relation: 'match', stability: 'development' }],
+    otel: [{ relation: 'match', stability: 'release_candidate' }],
     short: 'Whether the process is connected to an interactive shell.',
     type: 'boolean',
   },
@@ -17501,6 +17606,13 @@ export const EcsFlat = {
     ],
     name: 'name',
     normalize: [],
+    otel: [
+      {
+        attribute: 'process.executable.name',
+        relation: 'related',
+        stability: 'release_candidate',
+      },
+    ],
     short: 'Process name.',
     type: 'keyword',
   },
@@ -18946,6 +19058,13 @@ export const EcsFlat = {
     name: 'pid',
     normalize: [],
     original_fieldset: 'process',
+    otel: [
+      {
+        attribute: 'process.parent_pid',
+        relation: 'equivalent',
+        stability: 'release_candidate',
+      },
+    ],
     short: 'Process id.',
     type: 'long',
   },
@@ -19599,7 +19718,7 @@ export const EcsFlat = {
     level: 'core',
     name: 'pid',
     normalize: [],
-    otel: [{ relation: 'match', stability: 'development' }],
+    otel: [{ relation: 'match', stability: 'release_candidate' }],
     short: 'Process id.',
     type: 'long',
   },
@@ -19684,7 +19803,7 @@ export const EcsFlat = {
     name: 'id',
     normalize: [],
     original_fieldset: 'user',
-    otel: [{ relation: 'match', stability: 'development' }],
+    otel: [{ relation: 'match', stability: 'release_candidate' }],
     short: 'Unique identifier of the user.',
     type: 'keyword',
   },
@@ -19705,7 +19824,7 @@ export const EcsFlat = {
     name: 'name',
     normalize: [],
     original_fieldset: 'user',
-    otel: [{ relation: 'match', stability: 'development' }],
+    otel: [{ relation: 'match', stability: 'release_candidate' }],
     short: 'Short name or login of the user.',
     type: 'keyword',
   },
@@ -19743,7 +19862,7 @@ export const EcsFlat = {
     name: 'id',
     normalize: [],
     original_fieldset: 'user',
-    otel: [{ relation: 'match', stability: 'development' }],
+    otel: [{ relation: 'match', stability: 'release_candidate' }],
     short: 'Unique identifier of the user.',
     type: 'keyword',
   },
@@ -19764,7 +19883,7 @@ export const EcsFlat = {
     name: 'name',
     normalize: [],
     original_fieldset: 'user',
-    otel: [{ relation: 'match', stability: 'development' }],
+    otel: [{ relation: 'match', stability: 'release_candidate' }],
     short: 'Short name or login of the user.',
     type: 'keyword',
   },
@@ -20022,7 +20141,7 @@ export const EcsFlat = {
     name: 'pid',
     normalize: [],
     original_fieldset: 'process',
-    otel: [{ relation: 'match', stability: 'development' }],
+    otel: [{ relation: 'match', stability: 'release_candidate' }],
     short: 'Process id.',
     type: 'long',
   },
@@ -20303,6 +20422,13 @@ export const EcsFlat = {
     level: 'extended',
     name: 'start',
     normalize: [],
+    otel: [
+      {
+        attribute: 'process.creation.time',
+        relation: 'equivalent',
+        stability: 'release_candidate',
+      },
+    ],
     short: 'The time the process started.',
     type: 'date',
   },
@@ -20400,7 +20526,7 @@ export const EcsFlat = {
     ],
     name: 'title',
     normalize: [],
-    otel: [{ relation: 'match', stability: 'development' }],
+    otel: [{ relation: 'match', stability: 'release_candidate' }],
     short: 'Process title.',
     type: 'keyword',
   },
@@ -20475,7 +20601,7 @@ export const EcsFlat = {
       {
         metric: 'process.uptime',
         relation: 'metric',
-        stability: 'development',
+        stability: 'release_candidate',
       },
     ],
     short: 'Seconds the process has been up.',
@@ -20491,7 +20617,7 @@ export const EcsFlat = {
     name: 'id',
     normalize: [],
     original_fieldset: 'user',
-    otel: [{ relation: 'match', stability: 'development' }],
+    otel: [{ relation: 'match', stability: 'release_candidate' }],
     short: 'Unique identifier of the user.',
     type: 'keyword',
   },
@@ -20512,7 +20638,7 @@ export const EcsFlat = {
     name: 'name',
     normalize: [],
     original_fieldset: 'user',
-    otel: [{ relation: 'match', stability: 'development' }],
+    otel: [{ relation: 'match', stability: 'release_candidate' }],
     short: 'Short name or login of the user.',
     type: 'keyword',
   },
@@ -20526,7 +20652,7 @@ export const EcsFlat = {
     level: 'core',
     name: 'vpid',
     normalize: [],
-    otel: [{ relation: 'match', stability: 'development' }],
+    otel: [{ relation: 'match', stability: 'release_candidate' }],
     short: 'Virtual process id.',
     type: 'long',
   },
@@ -20546,7 +20672,7 @@ export const EcsFlat = {
     ],
     name: 'working_directory',
     normalize: [],
-    otel: [{ relation: 'match', stability: 'development' }],
+    otel: [{ relation: 'match', stability: 'release_candidate' }],
     short: 'The working directory of the process.',
     type: 'keyword',
   },
@@ -22082,7 +22208,7 @@ export const EcsFlat = {
       {
         attribute: 'deployment.environment.name',
         relation: 'equivalent',
-        stability: 'development',
+        stability: 'stable',
       },
     ],
     short: 'Environment of the service.',
@@ -22142,7 +22268,7 @@ export const EcsFlat = {
       {
         attribute: 'service.instance.id',
         relation: 'equivalent',
-        stability: 'development',
+        stability: 'stable',
       },
     ],
     short: 'Name of the service node.',
@@ -23012,6 +23138,22 @@ export const EcsFlat = {
     normalize: [],
     original_fieldset: 'service',
     short: 'Name of the service.',
+    type: 'keyword',
+  },
+  'service.origin.namespace': {
+    beta: 'This field is beta and subject to change.',
+    dashed_name: 'service-origin-namespace',
+    description:
+      'A namespace for `service.name`.\nNamespace distinguishes a group of related services, for example the team, product line, or business unit that owns them. Unlike `service.name`, which identifies one service, `service.namespace` identifies the group it belongs to. This lets services be filtered, dashboarded, or access-controlled by owning group rather than by individual name, and disambiguates `service.name` values that are reused across different groups.\n`service.namespace` is different from `service.type`. Take the Elasticsearch cluster behind a streaming application called Elastiflix: `service.namespace` is `elastiflix`, `service.name` is `elastiflix-es`, and `service.type` is `elasticsearch`. The API and web frontend that make up the rest of Elastiflix share that same `service.namespace`, but carry their own `service.name` and `service.type` values. Namespace says which application or team a service belongs to, type says what the service is built on, and one `service.type` such as `elasticsearch` can appear under many different namespaces.\n`service.namespace` is also independent of `service.environment`. The Elastiflix Elasticsearch cluster above could have `service.environment` set to `development`, and the same `service.namespace` and `service.name` would apply just as well if that cluster were running in `production`.',
+    example: 'elastiflix',
+    flat_name: 'service.origin.namespace',
+    ignore_above: 1024,
+    level: 'extended',
+    name: 'namespace',
+    normalize: [],
+    original_fieldset: 'service',
+    short:
+      'Namespace grouping service.name values by team, product, or business unit.',
     type: 'keyword',
   },
   'service.origin.node.name': {
@@ -23945,6 +24087,22 @@ export const EcsFlat = {
     normalize: [],
     original_fieldset: 'service',
     short: 'Name of the service.',
+    type: 'keyword',
+  },
+  'service.target.namespace': {
+    beta: 'This field is beta and subject to change.',
+    dashed_name: 'service-target-namespace',
+    description:
+      'A namespace for `service.name`.\nNamespace distinguishes a group of related services, for example the team, product line, or business unit that owns them. Unlike `service.name`, which identifies one service, `service.namespace` identifies the group it belongs to. This lets services be filtered, dashboarded, or access-controlled by owning group rather than by individual name, and disambiguates `service.name` values that are reused across different groups.\n`service.namespace` is different from `service.type`. Take the Elasticsearch cluster behind a streaming application called Elastiflix: `service.namespace` is `elastiflix`, `service.name` is `elastiflix-es`, and `service.type` is `elasticsearch`. The API and web frontend that make up the rest of Elastiflix share that same `service.namespace`, but carry their own `service.name` and `service.type` values. Namespace says which application or team a service belongs to, type says what the service is built on, and one `service.type` such as `elasticsearch` can appear under many different namespaces.\n`service.namespace` is also independent of `service.environment`. The Elastiflix Elasticsearch cluster above could have `service.environment` set to `development`, and the same `service.namespace` and `service.name` would apply just as well if that cluster were running in `production`.',
+    example: 'elastiflix',
+    flat_name: 'service.target.namespace',
+    ignore_above: 1024,
+    level: 'extended',
+    name: 'namespace',
+    normalize: [],
+    original_fieldset: 'service',
+    short:
+      'Namespace grouping service.name values by team, product, or business unit.',
     type: 'keyword',
   },
   'service.target.node.name': {
@@ -26201,7 +26359,7 @@ export const EcsFlat = {
   'threat.enrichments.indicator.file.x509.serial_number': {
     dashed_name: 'threat-enrichments-indicator-file-x509-serial-number',
     description:
-      'Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 and formatted without colons and uppercase characters.',
+      'Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 as uppercase characters, without colons.',
     example: '55FBB9C7DEBF09809D12CCAA',
     flat_name: 'threat.enrichments.indicator.file.x509.serial_number',
     ignore_above: 1024,
@@ -27151,7 +27309,7 @@ export const EcsFlat = {
   'threat.enrichments.indicator.x509.serial_number': {
     dashed_name: 'threat-enrichments-indicator-x509-serial-number',
     description:
-      'Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 and formatted without colons and uppercase characters.',
+      'Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 as uppercase characters, without colons.',
     example: '55FBB9C7DEBF09809D12CCAA',
     flat_name: 'threat.enrichments.indicator.x509.serial_number',
     ignore_above: 1024,
@@ -29079,7 +29237,7 @@ export const EcsFlat = {
   'threat.indicator.file.x509.serial_number': {
     dashed_name: 'threat-indicator-file-x509-serial-number',
     description:
-      'Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 and formatted without colons and uppercase characters.',
+      'Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 as uppercase characters, without colons.',
     example: '55FBB9C7DEBF09809D12CCAA',
     flat_name: 'threat.indicator.file.x509.serial_number',
     ignore_above: 1024,
@@ -30037,7 +30195,7 @@ export const EcsFlat = {
   'threat.indicator.x509.serial_number': {
     dashed_name: 'threat-indicator-x509-serial-number',
     description:
-      'Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 and formatted without colons and uppercase characters.',
+      'Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 as uppercase characters, without colons.',
     example: '55FBB9C7DEBF09809D12CCAA',
     flat_name: 'threat.indicator.x509.serial_number',
     ignore_above: 1024,
@@ -30770,7 +30928,7 @@ export const EcsFlat = {
   'tls.client.x509.serial_number': {
     dashed_name: 'tls-client-x509-serial-number',
     description:
-      'Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 and formatted without colons and uppercase characters.',
+      'Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 as uppercase characters, without colons.',
     example: '55FBB9C7DEBF09809D12CCAA',
     flat_name: 'tls.client.x509.serial_number',
     ignore_above: 1024,
@@ -31290,7 +31448,7 @@ export const EcsFlat = {
   'tls.server.x509.serial_number': {
     dashed_name: 'tls-server-x509-serial-number',
     description:
-      'Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 and formatted without colons and uppercase characters.',
+      'Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 as uppercase characters, without colons.',
     example: '55FBB9C7DEBF09809D12CCAA',
     flat_name: 'tls.server.x509.serial_number',
     ignore_above: 1024,
@@ -35747,6 +35905,7 @@ export const EcsFlat = {
     name: 'name',
     normalize: [],
     original_fieldset: 'os',
+    otel: [{ relation: 'match', stability: 'development' }],
     short: 'Operating system name, without the version.',
     type: 'keyword',
   },
@@ -35789,6 +35948,7 @@ export const EcsFlat = {
     name: 'version',
     normalize: [],
     original_fieldset: 'os',
+    otel: [{ relation: 'match', stability: 'development' }],
     short: 'Operating system version as a raw string.',
     type: 'keyword',
   },

@@ -97,7 +97,7 @@ export interface EcsEvent {
    */
   module?: string;
   /**
-   * Raw text message of entire event. Used to demonstrate log integrity or where the full log message (before splitting it up in multiple parts) may be required, e.g. for reindex.
+   * Raw text message of entire event. Used to demonstrate log integrity or where the full log message (before splitting it up in multiple parts) might be required, for example for reindex.
    * This field is not indexed and doc_values are disabled. It cannot be searched, but it can be retrieved from `_source`. If users wish to override this and index this field, please see `Field data types` in the `Elasticsearch Reference`.
    */
   original?: string;
